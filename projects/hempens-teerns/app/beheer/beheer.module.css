@@ -1,0 +1,362 @@
+.root {
+  background: var(--cream);
+  min-height: 100svh;
+  padding: clamp(1rem, 3vw, 3rem);
+  display: grid;
+  place-items: start center;
+  overflow-wrap: anywhere;
+}
+.root h1,
+.root h2 {
+  font: 500 clamp(2.15rem, 4vw, 3.8rem)/1.14 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 0.6em 0;
+}
+.root h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.root small {
+  display: block;
+  color: #46564f;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.root details {
+  margin-top: 1.2rem;
+}
+.root summary,
+.under,
+.root button.logout {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  font-weight: 700;
+}
+.root summary {
+  padding: 0.6em 0;
+}
+.root button,
+.button {
+  background: var(--green);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0.7em 1.4em;
+  font-weight: 700;
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: none;
+  transition: background 0.22s;
+}
+.root button:hover,
+.button:hover {
+  background: #0b2419;
+}
+.root button.minor {
+  background: transparent;
+  color: var(--green);
+  border-color: var(--green);
+}
+.root button.minor:hover {
+  background: #edf1e8;
+}
+.root button.danger {
+  background: #882d26;
+}
+.root button.logout {
+  padding: 0;
+  background: none;
+  color: white;
+  min-height: 44px;
+}
+.login,
+.shell {
+  background: var(--paper);
+  box-shadow: 0 12px 40px #272a1e0e;
+  display: grid;
+  border-radius: 8px;
+  max-width: 100%;
+  width: min(1200px, 100%);
+  grid-template-columns: 18.5rem minmax(0, 1fr);
+}
+.login {
+  align-self: center;
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 1fr);
+  width: min(980px, 100%);
+}
+.landscape {
+  border-radius: 8px 0 0 8px;
+  background: var(--sage) url(/images/dorp.webp) center/cover;
+}
+.welcome,
+.content {
+  padding: clamp(1.35rem, 5vw, 4rem);
+  min-width: 0;
+}
+.welcome .under {
+  display: inline-block;
+  margin-top: 1rem;
+}
+.brand {
+  font: 600 1.45rem/1.3 var(--serif);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+.shell {
+  min-height: 84svh;
+}
+.sidebar {
+  background: var(--green);
+  color: white;
+  padding: 2.5rem 1.2rem;
+  border-radius: 8px 0 0 8px;
+}
+.sidebar .brand,
+.sidebar .form,
+.sidebar small {
+  padding-left: 0.8rem;
+}
+.sidebar .brand {
+  margin-bottom: 2.5rem;
+}
+.sidebar small {
+  color: white;
+  margin-top: 2rem;
+}
+.sidebar .form {
+  margin: 0;
+}
+.sidebar nav {
+  display: grid;
+  gap: 0.28rem;
+}
+.sidebar nav a,
+.notice,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.45;
+  transition: background 0.2s;
+}
+.root svg,
+.row img {
+  flex: none;
+}
+.sidebar nav a:hover,
+.sidebar nav a[aria-current] {
+  background: var(--cream);
+  color: var(--ink);
+}
+.content {
+  max-width: 900px;
+}
+.content > .button {
+  margin: 0 0 1.4rem;
+}
+.row,
+.entry {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.35rem 0.2rem;
+}
+.row img {
+  width: 5rem;
+  aspect-ratio: 1.3;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.row .under {
+  margin-left: auto;
+  font-size: 0.92rem;
+}
+.notice,
+.row:hover {
+  background: #e8eddf;
+}
+.notice {
+  margin: 1.5rem 0;
+  padding: 1.2rem;
+}
+.notice:hover {
+  background: #dce7d3;
+}
+.row:hover strong {
+  text-decoration: underline;
+}
+.body {
+  white-space: pre-wrap;
+}
+.form {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 1.2rem 0;
+}
+.form[aria-busy="true"] {
+  opacity: 0.75;
+  pointer-events: none;
+}
+.form > :is(label, div, small, p, h2, fieldset) {
+  width: 100%;
+  margin: 0;
+}
+.form label,
+.form legend {
+  display: block;
+  font-weight: 700;
+  min-width: 0;
+}
+.form :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-radius: 4px;
+  border: 1px solid #788779;
+  background: white;
+  min-height: 3rem;
+  padding: 0.65rem 0.75rem;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0.35rem 0;
+  font-weight: 500;
+}
+.form :is(input[type="checkbox"], input[type="radio"]) {
+  width: 1.15rem;
+  height: 1.15rem;
+  vertical-align: middle;
+  accent-color: var(--green);
+  margin: 0 0.45rem 0.1em 0;
+}
+.form fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+.pictures img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  margin-bottom: 0.6em;
+  border-radius: 3px;
+}
+.pictures label {
+  cursor: pointer;
+}
+.pictures label:has(input:checked) img {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.error {
+  color: #882d26;
+  background: #f7e9e2;
+  padding: 1rem;
+}
+.preview {
+  border: 0;
+  background: var(--paper);
+  max-width: min(38rem, 95%);
+  color: var(--ink);
+  padding: 2rem;
+}
+.preview img {
+  margin: 1rem auto;
+  width: 100%;
+}
+.preview::backdrop {
+  background: #172d2699;
+}
+@media (max-width: 850px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    display: block;
+  }
+  .sidebar {
+    border-radius: 8px 8px 0 0;
+    padding: 1.3rem 0.8rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .sidebar nav {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1rem;
+  }
+  .sidebar nav a {
+    padding: 0.75rem;
+    min-height: 44px;
+    gap: 0.5rem;
+  }
+  .sidebar small {
+    display: none;
+  }
+  .sidebar .form {
+    grid-area: 1/2;
+    padding: 0 0.35rem;
+  }
+  .sidebar .brand {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+}
+@media (max-width: 600px) {
+  .root {
+    padding: 0.5rem;
+  }
+  .welcome,
+  .content {
+    padding: 1.3rem;
+  }
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landscape {
+    border-radius: 8px 8px 0 0;
+    height: 22svh;
+  }
+  .sidebar {
+    padding: 0.8rem 0.35rem;
+  }
+  .sidebar nav a {
+    font-size: 0.92rem;
+    padding: 0.45rem;
+  }
+  .sidebar nav a svg {
+    display: none;
+  }
+  .sidebar .brand {
+    padding-left: 0.45rem;
+    font-size: 1.12rem;
+  }
+  .row .under {
+    display: none;
+  }
+  .row img {
+    width: 3.8rem;
+  }
+  .pictures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .preview {
+    padding: 1.3rem;
+  }
+}
