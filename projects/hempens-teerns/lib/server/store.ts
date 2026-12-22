@@ -7,7 +7,8 @@ let connection: DatabaseSync | undefined;
 export function db() {
   if (connection) return connection;
   const path = process.env.DORP_DB || ".data/platform.sqlite";
-  if (path !== ":memory:") mkdirSync(dirname(resolve(path)), { recursive: true, mode: 0o700 });
+  if (path !== ":memory:")
+    mkdirSync(dirname(resolve(path)), { recursive: true, mode: 0o700 });
   const sql = new DatabaseSync(path);
   sql.exec(`
     PRAGMA busy_timeout = 5000;
@@ -55,11 +56,18 @@ export function atomic<T>(operation: () => T) {
 }
 
 export class Problem extends Error {
-  constructor(message: string, readonly status = 400) {
+  constructor(
+    message: string,
+    readonly status = 400,
+  ) {
     super(message);
   }
 }
 
-export function check(value: unknown, message = "Geen toegang.", status = 403): asserts value {
+export function check(
+  value: unknown,
+  message = "Geen toegang.",
+  status = 403,
+): asserts value {
   if (!value) throw new Problem(message, status);
 }
